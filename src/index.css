@@ -1,1 +1,79 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chakra Petch", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --color-space: #070b1a;
+  --color-surface-panel: #0f1631;
+  --color-surface-deep: #121b44;
+  --color-surface-glow: #2b3f86;
+
+  --color-line-accent: rgb(61 217 255 / 0.4);
+  --color-line-subtle: rgb(234 240 255 / 0.12);
+
+  --color-fg-display: #f3f5ff;
+  --color-fg-primary: #eaf0ff;
+  --color-fg-secondary: #b8c2e0;
+  --color-fg-muted: #9aa6c8;
+  --color-fg-disabled: #5a6488;
+  --color-on-primary: #1a0b02;
+
+  --color-primary-300: #ffb27a;
+  --color-primary-500: #ff7a3d;
+
+  --color-cyan-*: initial;
+  --color-cyan-100: #c9f4ff;
+  --color-cyan-300: #8be9ff;
+  --color-cyan-500: #3dd9ff;
+
+  --color-gold-100: #fff4c2;
+  --color-gold-300: #ffe66d;
+  --color-gold-500: #ffd23d;
+
+  --color-enemy-drone: #ff4fa3;
+  --color-enemy-bullet: #ff8fc4;
+  --color-enemy-gunship: #9b7bff;
+  --color-enemy-gunship-shade: #6e52d9;
+  --color-ship-hull: #e9eeff;
+  --color-ship-hull-shade: #b9c3e6;
+
+  --color-danger: #ff3d5a;
+  --color-rank-silver: #d6def5;
+  --color-rank-bronze: #e39a6b;
+
+  --text-shadow-hard: 0.06em 0.06em 0 var(--color-primary-500);
+}
+
+@layer base {
+  body {
+    @apply bg-space text-fg-display;
+  }
+}
+
+@utility bg-gradient-heat {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-gold-500),
+    var(--color-primary-500) 60%,
+    var(--color-danger)
+  );
+}
+
+@utility bg-gradient-flame {
+  background-image: linear-gradient(
+    var(--color-gold-300),
+    var(--color-primary-500) 55%,
+    rgb(255 122 61 / 0)
+  );
+}
+
+@utility bg-gradient-planet {
+  background-image: radial-gradient(
+    circle at 35% 25%,
+    var(--color-surface-glow) 0%,
+    var(--color-surface-deep) 45%,
+    var(--color-space) 70%
+  );
+}
